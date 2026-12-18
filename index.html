@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>12月19日 · 深圳周末清单</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#f7f7f5;color:#16181a;font-size:15px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px 72px}
+  /* header */
+  header{padding:28px 0 10px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:#8a8f94;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:27px;line-height:1.28;margin:0 0 10px;font-weight:650;letter-spacing:-.02em}
+  .sub{font-size:14px;color:#666b70;margin:0}
+  /* weather */
+  .weather{margin:18px 0 8px;background:#101214;color:#f3f4f5;border-radius:16px;padding:18px 18px 16px}
+  .weather .row{display:flex;align-items:flex-start;gap:14px}
+  .weather .big{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .weather .big small{font-size:13px;font-weight:400;color:#9aa0a6;display:block;margin-top:4px;letter-spacing:0}
+  .weather .meta{font-size:12.5px;color:#b9bec4;line-height:1.7}
+  .weather .note{margin-top:14px;padding-top:13px;border-top:1px solid #262a2e;font-size:13px;color:#dfe2e5}
+  .weather .note b{color:#7ee0c4;font-weight:600}
+  /* section */
+  section{margin-top:34px}
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+  h2{font-size:19px;margin:0;font-weight:640;letter-spacing:-.01em}
+  .sec-title span{font-size:12px;color:#9298a1;white-space:nowrap}
+  .sec-desc{font-size:13px;color:#6d7378;margin:6px 0 14px}
+  /* cards */
+  .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #ececeb}
+  .card h3{font-size:16px;margin:0 0 6px;font-weight:620;line-height:1.42;letter-spacing:-.01em}
+  .card .why{font-size:13.5px;color:#5c6266;margin:0 0 12px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:12px;padding:5px 9px;border-radius:8px;background:#f3f4f3;color:#4a5054;line-height:1.3}
+  .tag.hot{background:#fdf1ec;color:#b4482a}
+  .tag.free{background:#eef6f1;color:#24694f}
+  .tag.cold{background:#edf2fa;color:#2e5794}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:11px;font-size:14px;font-weight:560;text-decoration:none;border:1px solid #e2e3e2;background:#fafafa;color:#1c1f21;padding:0 14px;cursor:pointer;font-family:inherit}
+  .btn.primary{background:#16181a;color:#fff;border-color:#16181a}
+  .btn:active{transform:scale(.985)}
+  /* plan */
+  .plan{background:#fff;border-radius:18px;border:1px solid #ececeb;padding:18px 16px;margin-bottom:14px}
+  .plan-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .plan-head b{font-size:16px;font-weight:640}
+  .plan-head em{font-style:normal;font-size:12px;color:#9298a1}
+  .plan-sub{font-size:13px;color:#6d7378;margin:0 0 14px}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:47px;top:8px;bottom:10px;width:1px;background:#e6e7e6}
+  .tl li{display:flex;gap:0;padding:7px 0;position:relative}
+  .tl .t{width:47px;flex:0 0 47px;font-size:12.5px;color:#8d9399;font-variant-numeric:tabular-nums;padding-top:1px}
+  .tl .dot{width:7px;height:7px;border-radius:50%;background:#cfd2d1;margin:8px 12px 0 0;flex:0 0 7px;position:relative;z-index:1}
+  .tl li.key .dot{background:#16181a;box-shadow:0 0 0 3px #fff}
+  .tl .b{flex:1;min-width:0;font-size:14px;color:#2a2e31}
+  .tl .b small{display:block;font-size:12.5px;color:#8d9399;margin-top:2px;line-height:1.5}
+  /* list */
+  .tips{background:#fff;border-radius:16px;border:1px solid #ececeb;padding:6px 16px 16px}
+  .tips ul{margin:10px 0 0;padding-left:18px}
+  .tips li{font-size:13.5px;color:#4d5357;margin-bottom:9px;line-height:1.6}
+  .tips li b{color:#16181a}
+  .warn{background:#fff8f4;border:1px solid #f4ddce;border-radius:16px;padding:14px 16px;margin-top:14px}
+  .warn p{margin:0;font-size:13.5px;color:#8f4a2c;line-height:1.65}
+  footer{margin-top:30px;font-size:12px;color:#9aa0a6;line-height:1.8;border-top:1px solid #e8e9e8;padding-top:14px}
+  footer a{color:#6d7378}
+  /* sheet */
+  .mask{position:fixed;inset:0;background:rgba(16,18,20,.42);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+  .mask.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .22s ease;z-index:41;max-width:480px;margin:0 auto}
+  .sheet.on{transform:translateY(0)}
+  .sheet h4{margin:0 0 4px;font-size:16px;font-weight:620}
+  .sheet p{margin:0 0 14px;font-size:13px;color:#7b8187}
+  .sheet .opt{display:flex;flex-direction:column;gap:8px}
+  .sheet .opt a,.sheet .opt button{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;
+    font-size:15px;font-weight:560;text-decoration:none;border:1px solid #e6e7e6;background:#fafafa;color:#16181a;font-family:inherit;cursor:pointer}
+  .sheet .opt a.pri{background:#16181a;color:#fff;border-color:#16181a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">12.19 · Saturday · 雨天版</div>
+    <h1>深圳<br>这个周六能玩的清单</h1>
+    <p class="sub">明天降温有雨，这版清单已按<b>室内优先</b>重排：三套行程都在室内或商场里，另加一节纯室内备选。门票、时长、实名制规则都核过官方说明。</p>
+  </header>
+
+  <div class="weather">
+    <div class="row">
+      <div class="big" style="color:#7ee0c4">13°<small>白天温度</small></div>
+      <div class="big">9°<small>夜间最低</small></div>
+      <div class="meta">
+        日落 17:43<br>
+        北风 4–5 级<br>
+        夜间体感 7°
+      </div>
+    </div>
+    <div class="note">
+      降温 + 有雨，<b>全天内安排改成室内的</b>。雨主要在午后到傍晚（11–17 时有一段 1–2mm 的降水），17 时后概率升到 86%。<b>各模型分歧仍很大</b>：ECMWF 给白天 78% 概率、日雨量 10.9mm，GFS 只有 18%、2.1mm，ICON 18%、3.1mm，GEM 63%、3.7mm —— 结论是"有间歇小雨、不会暴雨"，但<b>白天 13℃ 还刮风，户外待着难受</b>。这一版清单全部换成室内选项。
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-title"><h2>三套排好的行程</h2><span>按折腾程度分</span></div>
+    <p class="sec-desc">时间按"11:00 出门"的节奏排，不用早起。三条都按雨天做了室内化改造，动线尽量少淋雨。</p>
+
+    <div class="plan">
+      <div class="plan-head"><b>A · 看展 + 交响乐</b><em>福田 / 南山 · 最稳</em></div>
+      <p class="plan-sub">一整天都在室内和商场里，冷风和你没关系。适合想安静聊天的。</p>
+      <ul class="tl">
+        <li><div class="t">11:00</div><div class="dot"></div><div class="b">出门 · 12 号线转 1 号线<small>宝安客运站 → 华侨城，约 50 分钟</small></div></li>
+        <li class="key"><div class="t">12:00</div><div class="dot"></div><div class="b">何香凝美术馆<small>免费免预约 · 16:30 停止入馆</small></div></li>
+        <li><div class="t">13:30</div><div class="dot"></div><div class="b">华侨城午餐<small>创意园一带选择多，不用抢位</small></div></li>
+        <li class="key"><div class="t">15:00</div><div class="dot"></div><div class="b">陶溪川设计师集 · 福田 COCO Park<small>免费 · 景德镇 70 多位主理人，逛 1.5–2 小时</small></div></li>
+        <li><div class="t">17:30</div><div class="dot"></div><div class="b">福田中心区晚餐 + 咖啡<small>市民中心一带，走两步就到音乐厅</small></div></li>
+        <li class="key"><div class="t">20:00</div><div class="dot"></div><div class="b">深圳音乐厅 · 香港影视金曲交响音乐会<small>¥280–680 · 约 2 小时</small></div></li>
+        <li><div class="t">22:00</div><div class="dot"></div><div class="b">市民中心站回宝安<small>地铁末班前后，别在广场上吹风</small></div></li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <div class="plan-head"><b>B · 玩雪 + 港乐演唱会</b><em>全程宝安 · 全室内</em></div>
+      <p class="plan-sub">雨天首选。冰雪世界和黄凯芹演唱会同在 20 号线一条线上，相隔一站，中间不用出户外太久。</p>
+      <ul class="tl">
+        <li><div class="t">11:00</div><div class="dot"></div><div class="b">出门去沙井<small>宝安客运站 → 20 号线会展城站 D 口，地铁约 45 分钟 / 打车 25 分钟</small></div></li>
+        <li><div class="t">11:40</div><div class="dot"></div><div class="b">先吃午饭<small>馆里 −6℃，进雪场前吃点热的顶得住</small></div></li>
+        <li class="key"><div class="t">12:40</div><div class="dot"></div><div class="b">华发前海冰雪世界<small>初级 3 小时票 ¥457（含全套装备）· 计时从入闸开始算</small></div></li>
+        <li><div class="t">16:00</div><div class="dot"></div><div class="b">出雪场 · 热饮缓一下<small>身上化雪，先在暖区回温再动</small></div></li>
+        <li><div class="t">17:00</div><div class="dot"></div><div class="b">会展城 / 国展片区晚餐<small>两站地铁或打车 10 分钟，不用在外面走</small></div></li>
+        <li class="key"><div class="t">19:00</div><div class="dot"></div><div class="b">黄凯芹「40年来」演唱会<small>深圳国际会展中心 20 号馆（宝安）· ¥398 起 · 场馆室内</small></div></li>
+        <li><div class="t">21:40</div><div class="dot"></div><div class="b">回宝安家里<small>国展北站上 12 号线，散场人多提前叫车</small></div></li>
+      </ul>
+    </div>
+
+    <div class="plan">
+      <div class="plan-head"><b>C · 市集 + 演唱会</b><em>福田 · 最热闹</em></div>
+      <p class="plan-sub">下午逛街，晚上进馆。王铮亮在华语流行里算稳的现场，歌单不冷场。</p>
+      <ul class="tl">
+        <li><div class="t">14:00</div><div class="dot"></div><div class="b">出门<small>12 号线转 1 / 3 号线，约 50 分钟</small></div></li>
+        <li class="key"><div class="t">15:00</div><div class="dot"></div><div class="b">陶溪川设计师集 · 星河 COCO Park<small>免费 · 手作市集 + 陶艺体验，免费入场</small></div></li>
+        <li><div class="t">17:00</div><div class="dot"></div><div class="b">COCO Park 或购物公园晚餐<small>吃完步行/一站地铁到体育馆</small></div></li>
+        <li class="key"><div class="t">19:00</div><div class="dot"></div><div class="b">王铮亮 Time Echo 巡回演唱会<small>深圳市体育中心体育馆 · ¥380 起</small></div></li>
+        <li><div class="t">21:40</div><div class="dot"></div><div class="b">回宝安<small>散场人多，提前叫车或走地铁</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>现场演出</h2><span>12 月 19 日当天</span></div>
+    <p class="sec-desc">这是当天真正开演的，按"两个人一起看合不合适"排的序。</p>
+
+    <div class="card">
+      <h3>万里长城永不倒 · 香港影视金曲大型交响音乐会</h3>
+      <p class="why">深圳城市爱乐乐团 + 特邀徐小明。《沧海一声笑》《一生所爱》《上海滩》《铁血丹心》——全场都是耳熟的旋律，交响乐编制把情绪推得很满。两个人不用聊天也不尴尬。</p>
+      <div class="facts">
+        <span class="tag">12/19 20:00</span><span class="tag">深圳音乐厅 · 演奏大厅</span><span class="tag hot">¥280–680</span><span class="tag">约 2 小时</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://www.szyyt.com/performance/show_100001059883346.html" target="_blank" rel="noopener noreferrer">深圳音乐厅购票</a>
+        <button class="btn" data-map="深圳音乐厅|22.5460|114.0573">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Avec le Vent 与风同行 20 周年 · Cécile Corbel</h3>
+      <p class="why">法国竖琴歌手，《借东西的小人阿莉埃蒂》主题曲就是她唱的。剧场里一把竖琴加人声，音量不大、氛围很轻——适合想安静坐着听完整场的那种。</p>
+      <div class="facts">
+        <span class="tag">12/19 20:00</span><span class="tag">蛇口风华大剧院</span><span class="tag hot">¥299 起</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://detail.damai.cn/item.htm?id=1097805403603" target="_blank" rel="noopener noreferrer">大麦购票</a>
+        <button class="btn" data-map="蛇口风华大剧院|22.4815|113.9145">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>王铮亮 Time Echo 巡回演唱会</h3>
+      <p class="why">华语流行大场，《时间都去哪儿了》那种一开口全场跟着哼的类型。体育馆音效热闹，票档跨度大，380 的看台也能听得很清楚。</p>
+      <div class="facts">
+        <span class="tag">12/19 19:00</span><span class="tag">深圳市体育中心体育馆（主馆）</span><span class="tag hot">¥380 起</span><span class="tag">热卖中</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://detail.damai.cn/item.htm?id=1095038559295" target="_blank" rel="noopener noreferrer">大麦购票</a>
+        <button class="btn" data-map="深圳市体育中心体育馆|22.5581|114.0857">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>黄凯芹 40 年来深圳演唱会</h3>
+      <p class="why">就在宝安国际会展中心，粤语老歌专场。当天离家最近的一场正经演唱会，散场打车半小时到家。</p>
+      <div class="facts">
+        <span class="tag">12/19 19:00</span><span class="tag">国际会展中心 20 号馆（宝安）</span><span class="tag hot">¥398 起</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://detail.damai.cn/item.htm?id=1088762351569" target="_blank" rel="noopener noreferrer">大麦购票</a>
+        <button class="btn" data-map="深圳国际会展中心|22.7053|113.7841">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>杭盖乐队 2026 巡演 · 深圳站</h3>
+      <p class="why">蒙古摇滚，马头琴配失真吉他，现场很炸。场地就在欢乐港湾，听完不用赶车——适合不想跑远、又想有点动静的一晚。</p>
+      <div class="facts">
+        <span class="tag">12/19 20:00</span><span class="tag">HOU LIVE Z 空间（欢乐港湾）</span><span class="tag free">¥188 起</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://detail.damai.cn/item.htm?id=1094359770915" target="_blank" rel="noopener noreferrer">大麦购票</a>
+        <button class="btn" data-map="欢乐港湾|22.5556|113.8801">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>奇妙嘿夜烛光音乐会「爱乐之城」主题</h3>
+      <p class="why">钢琴 + 小提琴 + 大提琴三重奏，全场蜡烛灯光，曲目是《爱乐之城》和汉斯·季默的电影配乐。12/19 起到 12/31 都有场次，可以按你们的时间挑。</p>
+      <div class="facts">
+        <span class="tag">12/19–12/31 多场</span><span class="tag">K11 店</span><span class="tag free">¥198 起</span><span class="tag">室内</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://detail.damai.cn/item.htm?id=1101366462084" target="_blank" rel="noopener noreferrer">大麦购票</a>
+        <button class="btn" data-map="K11 ECOAST 太子湾|22.4941|113.9075">导航</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>看展</h2><span>多数免费</span></div>
+    <p class="sec-desc">12 月是深圳美术馆的旺季，这一批都不贵，很多连预约都不用。</p>
+
+    <div class="card">
+      <h3>丹青为伴写烟霞 —— 何香凝艺术精品展</h3>
+      <p class="why">何香凝本人的画，松梅狮虎那一路。馆在华侨城，建筑本身灰白两色很耐看，看完还能在创意园走走。免费、不用预约，是我最推的一场。</p>
+      <div class="facts">
+        <span class="tag">12/15–2027/3/31</span><span class="tag">何香凝美术馆</span><span class="tag free">免费免预约</span><span class="tag cold">16:30 停止入馆 · 周一闭馆</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://hxnart.org.cn/cn/index/Exhibitions-Events/exhibitions" target="_blank" rel="noopener noreferrer">馆方展讯</a>
+        <button class="btn" data-map="何香凝美术馆|22.5413|113.9840">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>沧岫问道 —— 关坚中国画展</h3>
+      <p class="why">12/18 刚开展，画的是粤西海岸、虎门旧炮台这些地方，海和山互为主宾。关山月美术馆在福田红荔路，和音乐厅、COCO Park 顺路。</p>
+      <div class="facts">
+        <span class="tag">12/18–2027/1/17</span><span class="tag">关山月美术馆</span><span class="tag free">免费</span><span class="tag">9:00–17:00</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="关山月美术馆通常免费开放、周一闭馆，建议出发前打馆方电话确认当日展厅开放情况。">开放提示</button>
+        <button class="btn" data-map="关山月美术馆|22.5522|114.0567">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>人间有味 —— 丰子恺艺术特展</h3>
+      <p class="why">50 幅原作，分"赤子之心""悲悯之情""闲逸之韵"三个单元。丰子恺的画看着轻松，适合两个人边看边聊。缺点是在龙华，从宝安过去要一小时。</p>
+      <div class="facts">
+        <span class="tag">至 2027/2/23</span><span class="tag">深圳美术馆（新馆）· 龙华</span><span class="tag free">免费</span><span class="tag cold">周一闭馆</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="深圳美术馆新馆常规开放 10:00–18:00，周一闭馆；特展是否需要预约以馆方公众号当日公告为准。">开放提示</button>
+        <button class="btn" data-map="深圳美术馆新馆|22.6261|114.0350">导航</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>市集 &amp; 城市活动</h2><span>这个周末限定</span></div>
+    <p class="sec-desc">刚好卡在 12/19 前后的几场，过期就没了。</p>
+
+    <div class="card">
+      <h3>陶溪川设计师集 · 全国镇外首展</h3>
+      <p class="why">景德镇陶溪川第一次走出景德镇：70 多位景漂主理人、100 多个手作摊位、3 个陶瓷艺术展、5 个陶艺体验，还有一个 8 米高的主题装置。免费入场，会同场还有 COCO Park 的嗨星嘉年华。市集在户外广场，<b>明天下雨，逛的时候带伞、随时能进商场躲</b>。</p>
+      <div class="facts">
+        <span class="tag">12/18–12/20</span><span class="tag">福田星河 COCO Park · 星空广场</span><span class="tag free">免费</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://asiapopups.com/shenzhen/events/sz-taoxichuan-designer-market-2026/" target="_blank" rel="noopener noreferrer">活动详情</a>
+        <button class="btn" data-map="福田星河COCO Park|22.5357|114.0553">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>URBAN FUTIAN · 艺术与运动嘉年华</h3>
+      <p class="why">露天电子乐 + 篮球 3v3 + 艺术装置，从下午打到夜里 23:00。气氛是真的好，但全露天——晚上 11℃ 加大风，怕冷就跳过。</p>
+      <div class="facts">
+        <span class="tag">12/19 16:00–23:00</span><span class="tag">福田 iN 城市广场北广场</span><span class="tag hot">¥68–88</span><span class="tag cold">露天</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://yatslist.com/e/4vi712/" target="_blank" rel="noopener noreferrer">活动详情</a>
+        <button class="btn" data-map="iN城市广场|22.5407|114.0673">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>深圳客人文大集 · 风起南山</h3>
+      <p class="why">人才公园求贤阁，草地诗歌漫游 + 有风市集 + 深圳艺术家联展。本来适合海边散步，但<b>明天有雨、海边风更大，这项更适合天晴去</b>。</p>
+      <div class="facts">
+        <span class="tag">12/18–12/23</span><span class="tag">深圳人才公园 · 求贤阁</span><span class="tag free">免费</span><span class="tag cold">露天 · 雨天不推荐</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="活动在深圳人才公园求贤阁，属南山区创意十二月分会场，免费对外开放；具体场次以现场公告为准。">活动说明</button>
+        <button class="btn" data-map="深圳人才公园求贤阁|22.5148|113.9455">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>仙湖植物园 · 2026 秋花集</h3>
+      <p class="why">200 多个品种、10 万余株秋花，紫薇园还有近千平方米花海，配花间市集和湖畔草坪音乐会。12/21 就结束——但这是<b>户外植物园，明天下雨路滑、花也拍不出效果，建议天晴的周日去</b>。在罗湖，从宝安过去一小时出头。</p>
+      <div class="facts">
+        <span class="tag">12/12–12/21</span><span class="tag">罗湖 · 仙湖植物园</span><span class="tag">门票 ¥15</span><span class="tag cold">9:00–18:00</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://www.szlh.gov.cn/zwfw/ggwh/shdrl/content/post_13107899.html" target="_blank" rel="noopener noreferrer">官方信息</a>
+        <button class="btn" data-map="仙湖植物园|22.5757|114.1741">导航</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>乐园 &amp; 玩乐</h2><span>想要刺激看这里</span></div>
+    <p class="sec-desc">雨天里，玩雪反而最对味——外面 13℃，馆内 −6℃。后两项露天，已标注为「天晴再去」。</p>
+
+    <div class="card">
+      <h3>华发前海冰雪世界 · 票种与时长</h3>
+      <p class="why">10 万平方米室内雪场，常年 −6℃，5 条滑道、垂直落差 83 米，另有 4000 ㎡ 冰雪乐园。雨天来这里最合适——外面下雨，里面下雪。营业 10:00–22:00，<b>最迟入场 20:00</b>。</p>
+      <div class="facts">
+        <span class="tag cold">宝安沙井 · 20 号线会展城站 D 口</span>
+        <span class="tag">娱雪 2h ¥208</span>
+        <span class="tag">初级 3h ¥348</span>
+        <span class="tag">中级 4h ¥418</span>
+        <span class="tag">高级 4h ¥498 / 不限时 ¥568</span>
+      </div>
+      <p class="why" style="margin-top:2px">
+        <b>时长怎么算：</b>计时从<b>入闸刷卡</b>开始、出闸刷卡结束。领雪服、换装备、排队都在闸机之后，所以<b>换装时间算在票里</b> —— 2 小时娱雪票实际玩雪大概 1.5 小时。想踏实玩，选 3 小时初级票（含全套装备 + 魔毯）或 4 小时中级票。<br>
+        <b>超时：</b>头 30 分钟不收费，之后每半小时计费（不足半小时按半小时）。<br>
+        <b>实名制：</b>必须带<b>本人身份证原件</b>（或护照、港澳台通行证等出入境证件原件）现场核验，人证一致才放行。线上买票填的证件要和入场带的是同一个。
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://www.klook.cn/zh-CN/activity/171780-shenzhen-huafa-snow-bonski" target="_blank" rel="noopener noreferrer">Klook 购票（12/19 有票）</a>
+        <button class="btn" data-map="华发前海冰雪世界|22.7380|113.8060">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>湾区之光摩天轮 · 欢乐港湾</h3>
+      <p class="why">128 米高，全国首个巨型回转式轿厢。这是户外项目，<b>明天有雨、风 4–5 级，建议改成晴天再去</b>；真要坐就挑白天雨歇的空档。</p>
+      <div class="facts">
+        <span class="tag cold">宝安 · 欢乐港湾</span><span class="tag hot">全价 ¥150 / 线上约 ¥140</span><span class="tag free">双人套票约 ¥199</span><span class="tag cold">露天 · 雨天不推荐</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="摩天轮全价票 150 元，线上平台预定价约 140 元，双人套票约 199 元；每日提前 30 分钟停止检票。雨天风大时会临时停运，以现场公告为准。">票价说明</button>
+        <button class="btn" data-map="湾区之光摩天轮|22.5550|113.8807">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>深圳欢乐谷 · 闪耀欢禧节</h3>
+      <p class="why">12/12 开到 2/1，主题是冬日灯光和节日演艺。但绝大多数项目在户外，<b>明天有雨不建议去</b>，留到天晴的周末。</p>
+      <div class="facts">
+        <span class="tag cold">12/12–2/1</span><span class="tag">南山 · 侨城西街</span><span class="tag hot">全天 ¥228 / 夜场 ¥159 起</span><span class="tag cold">露天为主</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="http://sz.happyvalley.cn/frmindex.aspx" target="_blank" rel="noopener noreferrer">官方购票</a>
+        <button class="btn" data-map="深圳欢乐谷|22.5433|113.9861">导航</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>雨天备选 · 纯室内</h2><span>不下雨也能去</span></div>
+    <p class="sec-desc">这些全在室内，天气怎么样都不影响。放在这里是为了「不想出远门 / 不想花钱太多」的时候有得选。</p>
+
+    <div class="card">
+      <h3>第 34 届深圳秋季茶博会</h3>
+      <p class="why">福田会展中心，75000 ㎡、2000 多家茶企、3700 个展位，六大茶类加茶器美学一次看全，100 多场论坛赛事，现场能免费试喝。室内、下雨完全不影响，逛累了坐下喝茶，两个人能待一整个下午。门票展期免费（现场买 49 元已错过 16 日预登记，但展期电子票仍标注免费，以入口为准）。</p>
+      <div class="facts">
+        <span class="tag">12/17–12/21</span><span class="tag">福田 · 会展中心（福华三路）</span><span class="tag free">免费</span><span class="tag cold">9:00–18:00 · 最后一天 14:00 前入场</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://m.jufair.com/exhibition/19479/ticket" target="_blank" rel="noopener noreferrer">领票入口</a>
+        <button class="btn" data-map="深圳会展中心|22.5394|114.0536">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>深圳博物馆 · 免费</h3>
+      <p class="why">同心路馆（古代艺术）+ 金田路馆，都在福田，免费、不用预约。馆里安静，下雨天最省事，逛完顺着市民中心、深圳图书馆走一圈都在室内或连廊。</p>
+      <div class="facts">
+        <span class="tag">同心路 6 号 / 金田路</span><span class="tag free">免费</span><span class="tag cold">10:00–18:00 · 周一闭馆</span>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://www.shenzhenmuseum.com/guide" target="_blank" rel="noopener noreferrer">官网信息</a>
+        <button class="btn" data-map="深圳博物馆同心路馆|22.5466|114.0679">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>心跳顽家超级运动世界</h3>
+      <p class="why">三层约 8000 ㎡ 室内运动乐园，50+ 项目一票畅玩：10 米自由落体、魔鬼滑梯、蹦床、攀岩、射箭、保龄球、碰碰车、VR。空调除湿，下雨天的标准 Plan B，玩一整天不冷场。缺点是龙华，从宝安过去要一小时出头。</p>
+      <div class="facts">
+        <span class="tag cold">龙华 · 大浪华旺路 51 号</span>
+        <span class="tag hot">假日单人 4h ¥179</span>
+        <span class="tag">亲子 1大1小 4h ¥255</span>
+        <span class="tag free">工作日单人 4h ¥150</span>
+      </div>
+      <p class="why" style="margin-top:2px">
+        <b>票不用选日期：</b>是「有效期 30 天」的开放券，<b>凭证兑换前无条件退改</b>，下单立即确认 —— 今晚买、明天买、到现场买都行，不存在"当天订已售罄"。<br>
+        <b>周六算假日票</b>，工作日票便宜但周六不能用。<br>
+        <b>证件：</b>没有像冰雪世界那种「须带身份证原件」的实名核验公告，但<b>入场前要签保险与安全协议，需要填身份证号</b> —— 原件带着最稳。<br>
+        <b>必带防滑袜</b>，没带可现场买（约 10–15 元/双）。<br>
+        <b>周末 09:00–22:00</b> 营业（平日 12:00–21:00），建议早去，午后开始人多。
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="https://klook.com/zh-CN/activity/137546-heartbeat-naughty-family-super-sports-world" target="_blank" rel="noopener noreferrer">购票页</a>
+        <button class="btn" data-map="心跳顽家超级运动世界|22.6795|113.9843">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>冰纷万象滑冰场</h3>
+      <p class="why">奥林匹克标准真冰场，两个店：罗湖万象城一期四楼、南山万象天地。滑冰 3 小时约 ¥120，商场里，下雨不受影响，滑完直接吃饭逛街。人少的时候两个人扶着栏杆一圈一圈，体验比想象中好。</p>
+      <div class="facts">
+        <span class="tag">罗湖万象城 / 南山万象天地</span><span class="tag hot">约 ¥120 / 3 小时</span><span class="tag cold">商场室内</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="冰纷万象滑冰场为奥林匹克标准真冰场，罗湖万象城一期四楼与南山万象天地各有一店，单人 3 小时约 120 元，具体场次与价格以门店当日公示为准。">票价说明</button>
+        <button class="btn" data-map="冰纷万象滑冰场(万象城店)|22.5471|114.1163">导航</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>深圳湾万象城 · 品牌冬日快闪</h3>
+      <p class="why">Dior「胡桃夹子圣诞城堡」、梵克雅宝冬日限时体验空间、BURBERRY BEAUTY 体验空间都在这一段时间开。纯室内商场，逛完顺便吃个饭，雨天最没负担的一档。</p>
+      <div class="facts">
+        <span class="tag">12/18 起至 1 月初</span><span class="tag">南山 · 深圳湾万象城</span><span class="tag free">免费</span><span class="tag cold">商场室内</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary" data-info="深圳湾万象城圣诞季多个品牌限时体验空间（Dior 胡桃夹子圣诞城堡、梵克雅宝、BURBERRY BEAUTY 等），12/18 起陆续开放至 1 月初，多数无需预约、免费进入，具体以商场当日公告为准。">活动说明</button>
+        <button class="btn" data-map="深圳湾万象城|22.5150|113.9408">导航</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>出发前该知道的</h2><span>都是容易踩的</span></div>
+    <div class="tips">
+      <ul>
+        <li><b>身份证原件必须带。</b>冰雪世界全面实名核验，须带本人身份证原件（或护照、港澳台通行证等出入境证件原件），人证一致才放行。<b>电子证件不在认可范围</b>，没带原件进不去。线上买票填的证件要和入场带的是同一张。</li>
+        <li><b>票今晚就锁。</b>Klook 上 12/19「明日」档娱雪 ¥297、初级 3h ¥457、中级 4h ¥638 都可订；但标「【当天订】」的档全部显示<b>已售罄</b> —— 意思是当天再买没货，提前一晚订才有票。</li>
+        <li><b>换装时间算在票里。</b>计时从入闸刷卡开始、出闸刷卡结束，雪服雪鞋、排队都在闸机之后。2 小时娱雪票实际玩雪约 1.5 小时，想踏实玩就买 3 小时初级票。</li>
+        <li><b>外套和手套。</b>馆内 −6℃，手套大多要自备（部分平台不提供租赁）；外面 13℃ 有雨，羽绒或厚外套带一件，出馆等车那一段最冷。</li>
+        <li><b>景区没有免票政策。</b>大人小孩都要正常买票，未成年人要用本人证件信息预订并由成人陪同。</li>
+        <li><b>心跳顽家不用抢日期。</b>票是 30 天有效期的开放券、兑换前可无条件退改，明天买或到场买都行；但<b>入场要签保险协议、需要身份证号</b>，周六按假日票计价。</li>
+        <li><b>雨集中在午后到傍晚。</b>出门带伞；17 时后概率到 86%，安排室内晚餐，别在海边或广场上久待。</li>
+        <li><b>地铁末班多在 23:00 前后</b>，各线路不同，散场前看好最后一班，别指望现场打车。</li>
+      </ul>
+    </div>
+    <div class="warn">
+      <p><b>一个要避的坑：</b>网上有些攻略写"雕琢风华·苏州桃花坞木版年画"12 月 19 日开展，但何香凝美术馆官网写的是 <b>12 月 23 日</b> 才开始。19 号去是看不到的，别跑空。</p>
+    </div>
+  </section>
+
+  <footer>
+    信息核验时间：2026-12-17 10:30（北京时间）。<br>
+    天气：Open-Meteo（ECMWF / GFS / ICON / GEM 四模型）。演出与票价：深圳音乐厅官网、大麦、票务聚合平台。展览：何香凝美术馆官网。市集与乐园：主办方公告与官方售票页。<br>
+    票价、余票与开放时间都可能临时调整，出行前以平台与场馆当日公示为准。地图坐标为近似值，导航优先按地点名称匹配。
+  </footer>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h4 id="sheetTitle">选择地图</h4>
+  <p id="sheetDesc">用哪个地图打开导航？</p>
+  <div class="opt" id="sheetOpts"></div>
+</div>
+
+<script>
+(function(){
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+  var desc = document.getElementById('sheetDesc');
+  var opts = document.getElementById('sheetOpts');
+
+  function close(){
+    mask.classList.remove('on');
+    sheet.classList.remove('on');
+  }
+  mask.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+
+  function openSheet(title, buttons){
+    desc.textContent = title;
+    opts.innerHTML = '';
+    buttons.forEach(function(b, i){
+      var el = document.createElement('a');
+      el.href = b.href;
+      el.textContent = b.label;
+      el.className = i === 0 ? 'pri' : '';
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+      opts.appendChild(el);
+    });
+    var cancel = document.createElement('button');
+    cancel.textContent = '取消';
+    cancel.addEventListener('click', close);
+    opts.appendChild(cancel);
+    mask.classList.add('on');
+    sheet.classList.add('on');
+  }
+
+  document.querySelectorAll('[data-map]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p = btn.getAttribute('data-map').split('|');
+      var name = p[0], lat = p[1], lng = p[2];
+      var baidu = 'https://api.map.baidu.com/direction?destination=' + encodeURIComponent(name) +
+                  '&mode=walking&region=' + encodeURIComponent('深圳市') +
+                  '&output=html&src=hermes';
+      var amap = 'https://uri.amap.com/navigation?to=' + lng + ',' + lat + ',' + encodeURIComponent(name) +
+                 '&mode=walk&policy=1&src=hermes&coordinate=gaode&callnative=1';
+      openSheet(name, [
+        {label: '高德地图', href: amap},
+        {label: '百度地图', href: baidu}
+      ]);
+    });
+  });
+
+  document.querySelectorAll('[data-info]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openSheet('说明', [{label: '知道了', href: '#'}]);
+      desc.textContent = btn.getAttribute('data-info');
+      var first = opts.querySelector('a');
+      first.addEventListener('click', function(e){ e.preventDefault(); close(); });
+      first.href = 'javascript:void(0)';
+    });
+  });
+
+  close();
+})();
+</script>
+</body>
+</html>
